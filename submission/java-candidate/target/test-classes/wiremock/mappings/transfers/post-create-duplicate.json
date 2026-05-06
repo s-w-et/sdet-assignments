@@ -1,0 +1,20 @@
+{
+  "id": "06e7a86f-c505-4faf-b70c-f187e62a57ca",
+  "name": "POST /transfers → 409 Conflict (duplicate idempotency key)",
+  "priority": 1,
+  "request": {
+    "method": "POST",
+    "url": "/transfers",
+    "headers": {
+      "Idempotency-Key": { "equalTo": "duplicate-key" }
+    }
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "responses/error-duplicate-transfer.json"
+  }
+}
+

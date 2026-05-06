@@ -1,0 +1,18 @@
+{
+  "id": "adb08663-f7be-4fc7-8a1d-aadc4e0246d1",
+  "name": "POST /transfers → 400 when amount is zero",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "url": "/transfers",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(@.amount == 0)]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": { "Content-Type": "application/json" },
+    "body": "{\"error\": \"BAD_REQUEST\", \"message\": \"amount must be greater than zero.\"}"
+  }
+}
+

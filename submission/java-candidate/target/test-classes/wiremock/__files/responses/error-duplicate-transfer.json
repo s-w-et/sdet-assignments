@@ -1,0 +1,6 @@
+{
+  "error":   "DUPLICATE_REQUEST",
+  "message": "A transfer with idempotency key 'duplicate-key' was already processed.",
+  "existingTransferId": "txn-already-exists-001"
+}
+

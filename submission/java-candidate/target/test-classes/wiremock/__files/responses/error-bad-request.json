@@ -1,0 +1,5 @@
+{
+  "error":   "BAD_REQUEST",
+  "message": "Required fields are missing or contain invalid values."
+}
+

@@ -1,0 +1,21 @@
+
+service:
+  base-url: ${SERVICE_BASE_URL:http://localhost:8089}
+
+db:
+  url:      ${DB_URL:jdbc:postgresql://localhost:5432/wallet_test}
+  username: ${DB_USER:postgres}
+  password: ${DB_PASSWORD:postgres}
+
+kafka:
+  bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  topic:             ${KAFKA_TOPIC:wallet-events}
+
+test:
+  currency: ${DEFAULT_CURRENCY:AED}
+  retry:
+    timeout-ms:  ${RETRY_TIMEOUT_MS:5000}
+    interval-ms: ${RETRY_INTERVAL_MS:200}
+  concurrency:
+    threads: ${CONCURRENCY_THREADS:10}
+

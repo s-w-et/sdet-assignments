@@ -1,0 +1,20 @@
+{
+  "id": "5b0a9190-7645-42c3-8903-6c6d684f8bb2",
+  "name": "POST /transfers → 400 Bad Request (invalid payload)",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "url": "/transfers",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(@.source_wallet_id == 'bad-request')]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "responses/error-bad-request.json"
+  }
+}
+

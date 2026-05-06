@@ -1,0 +1,20 @@
+{
+  "id": "8907efa4-25a1-47e1-a2ed-8fb997416f90",
+  "name": "POST /transfers → 500 Internal Server Error",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "url": "/transfers",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(@.source_wallet_id == 'error-wallet')]" }
+    ]
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "responses/error-server-error.json"
+  }
+}
+

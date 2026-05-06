@@ -1,0 +1,5 @@
+{
+  "error":   "INSUFFICIENT_BALANCE",
+  "message": "Source wallet does not have enough funds to complete this transfer."
+}
+

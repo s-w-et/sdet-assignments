@@ -1,0 +1,17 @@
+{
+  "id": "c4737b4e-3f97-4983-a28d-5f559bea36a1",
+  "name": "GET /wallets/{id} → 200 (wildcard fallback)",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPattern": "/wallets/[^/]+"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "responses/wallet-balance.json"
+  }
+}
+

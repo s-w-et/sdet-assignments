@@ -1,0 +1,17 @@
+{
+  "id": "ef88877c-77a8-4f69-aa5a-60579e36ac82",
+  "name": "GET /transfers/{id} → 200 COMPLETED (wildcard fallback)",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPattern": "/transfers/[^/]+"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "responses/transfer-completed.json"
+  }
+}
+

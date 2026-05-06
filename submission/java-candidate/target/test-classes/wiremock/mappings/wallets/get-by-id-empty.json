@@ -1,0 +1,17 @@
+{
+  "id": "55112130-9288-45f7-9d26-97f71a590bcb",
+  "name": "GET /wallets/empty-wallet → 200 with zero balance",
+  "priority": 2,
+  "request": {
+    "method": "GET",
+    "url": "/wallets/empty-wallet"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "responses/wallet-empty.json"
+  }
+}
+

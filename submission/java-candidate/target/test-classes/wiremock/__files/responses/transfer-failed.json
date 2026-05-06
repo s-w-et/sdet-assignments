@@ -1,0 +1,12 @@
+{
+  "transferId":          "{{request.pathSegments.[1]}}",
+  "sourceWalletId":      "source-wallet-001",
+  "destinationWalletId": "dest-wallet-001",
+  "amount":              500.00,
+  "currency":            "AED",
+  "reference":           "REF-FAILED",
+  "status":              "FAILED",
+  "failureReason":       "Compliance check blocked this transfer.",
+  "createdAt":           "2024-01-15T10:00:00Z"
+}
+

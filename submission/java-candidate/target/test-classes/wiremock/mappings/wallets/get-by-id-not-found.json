@@ -1,0 +1,17 @@
+{
+  "id": "a6d9155b-aa7b-4a5f-9f99-5e98a1ecac5f",
+  "name": "GET /wallets/not-found-wallet → 404",
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "url": "/wallets/not-found-wallet"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "responses/error-not-found-wallet.json"
+  }
+}
+
