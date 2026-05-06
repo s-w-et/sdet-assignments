@@ -10,7 +10,6 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import static com.wallet.builders.TransferRequestBuilder.aTransfer;
-import static com.wallet.fixtures.TestDataSeeder.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**

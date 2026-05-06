@@ -1,0 +1,18 @@
+{
+  "id": "9f922a35-5a35-46f7-9029-a70f88ed4a39",
+  "name": "POST /transfers → 400 when source wallet is USD but request currency is different",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "url": "/transfers",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(@.source_wallet_id == 'usd-wallet')]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": { "Content-Type": "application/json" },
+    "body": "{\"error\": \"BAD_REQUEST\", \"message\": \"currency does not match the source wallet's currency.\"}"
+  }
+}
+

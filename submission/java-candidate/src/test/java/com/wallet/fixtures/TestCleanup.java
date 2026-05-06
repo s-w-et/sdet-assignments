@@ -10,7 +10,6 @@ import java.util.List;
 /**
  * Registers resources (wallet IDs, idempotency keys, transfer IDs) created during
  * a test and rolls them back after the test completes.
- *
  * Usage:
  * <pre>
  *   private TestCleanup cleanup;

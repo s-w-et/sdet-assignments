@@ -1,7 +1,6 @@
 package com.wallet.db;
 
 import com.wallet.config.TestConfig;
-import com.wallet.config.TestContainersConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -10,8 +9,10 @@ import java.util.*;
 
 /**
  * Bare-bones JDBC wrapper used by all the repository classes.
- * Picks up credentials from Testcontainers when running locally,
- * or from DB_URL env var when running in CI against a real database.
+ *
+ * Connection coordinates are loaded from {@code application.yml} / environment variables
+ * via {@link TestConfig}.  Set {@code DB_URL}, {@code DB_USER} and {@code DB_PASSWORD}
+ * (or the equivalent {@code application.yml} keys) to point at your database.
  */
 public class DbClient {
 
@@ -22,19 +23,10 @@ public class DbClient {
     private final String password;
 
     public DbClient() {
-        String envUrl = TestConfig.DB_URL;
-        if (envUrl == null || envUrl.isBlank()) {
-            // no external DB configured — use the Testcontainers one
-            this.url      = TestContainersConfig.getJdbcUrl();
-            this.user     = TestContainersConfig.getUser();
-            this.password = TestContainersConfig.getPassword();
-        } else {
-            // CI/staging — use the provided URL
-            this.url      = envUrl;
-            this.user     = TestConfig.DB_USER;
-            this.password = TestConfig.DB_PASSWORD;
-        }
-        log.debug("DbClient connected to {}", this.url);
+        this.url      = TestConfig.DB_URL;
+        this.user     = TestConfig.DB_USER;
+        this.password = TestConfig.DB_PASSWORD;
+        log.debug("DbClient connecting to {}", this.url);
     }
 
     /** Runs a SELECT and hands back all rows as a list of maps. Good enough for test use. */

@@ -5,12 +5,72 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="1304d66f-2a57-42f9-8779-b940c948b9e8" name="Changes" comment="removed idea default files">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/sdet-assignments.iml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/pull_request_template_sdet.md" beforeDir="false" afterPath="$PROJECT_DIR$/pull_request_template_sdet.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/docker-compose.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/config/ConfigLoader.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/infra/KafkaTestUtilsTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/infra/ReconciliationUtilsTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/infra/WireMockUtilsTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/utils/KafkaTestUtils.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/utils/ReconciliationUtils.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/utils/WireMockStubConstants.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/utils/WireMockUtils.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/application-qa.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/application-stg.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/application.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/__files/responses/error-bad-request.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/__files/responses/error-duplicate-transfer.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/__files/responses/error-insufficient-balance.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/__files/responses/error-not-found-transfer.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/__files/responses/error-not-found-wallet.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/__files/responses/error-server-error.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/__files/responses/transfer-completed.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/__files/responses/transfer-failed.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/__files/responses/wallet-balance.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/__files/responses/wallet-empty.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/notifications/post-webhook.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/get-by-id-failed.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/get-by-id-not-found.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/get-by-id-success.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-bad-request.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-duplicate.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-insufficient-balance.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-negative-amount.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-null-currency.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-null-destination.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-null-source.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-self-transfer.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-server-error.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-slow.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-source-currency-mismatch.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-success.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-unsupported-currency.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-wallet-currency-mismatch.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/transfers/post-create-zero-amount.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/wallets/get-by-id-empty.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/wallets/get-by-id-not-found.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/wiremock/mappings/wallets/get-by-id-success.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/SOLUTION_README.md" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/SOLUTION_README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/sql/seed.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/assertions/ApiAssertions.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/assertions/ApiAssertions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/assertions/BusinessAssertions.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/assertions/BusinessAssertions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/assertions/DatabaseAssertions.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/assertions/DatabaseAssertions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/client/TransferClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/client/TransferClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/config/TestConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/config/TestConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/config/TestContainersConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/config/TestContainersConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/db/DbClient.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/db/DbClient.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/db/IdempotencyRepository.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/fixtures/TestCleanup.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/fixtures/TestCleanup.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/model/TransferRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/model/TransferRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/model/TransferResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/model/TransferResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/model/WalletResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/model/WalletResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/BaseIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/BaseIntegrationTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/api/TransferApiTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/api/TransferApiTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/concurrency/TransferConcurrencyTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/concurrency/TransferConcurrencyTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/e2e/TransferE2ETests.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/e2e/TransferE2ETests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/idempotency/IdempotencyTests.java" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/idempotency/IdempotencyTests.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/logback-test.xml" beforeDir="false" afterPath="$PROJECT_DIR$/submission/java-candidate/src/test/resources/logback-test.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -21,6 +81,9 @@
     <persistenceIdMap>
       <entry key="_/Users/sweta/IdeaProjects/sdet-assignments" value="3Cw38GtJtCvccvKHaWi71Y3Q2br" />
     </persistenceIdMap>
+  </component>
+  <component name="CopilotUserSelectedChatMode">
+    <option name="chatModeId" value="Agent" />
   </component>
   <component name="CopilotUserSelectedModel">
     <selectedModels>
@@ -64,33 +127,36 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Maven. [test,-Dtest=TransferApiTests].executor": "Run",
-    "Maven. [test,\\].executor": "Run",
-    "Maven. [test].executor": "Run",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "solution/sweta-kumari",
-    "kotlin-language-version-configured": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "reference.projectsettings.compiler.javacompiler",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Maven. [test,-Dtest=TransferApiTests].executor&quot;: &quot;Run&quot;,
+    &quot;Maven. [test,\\].executor&quot;: &quot;Run&quot;,
+    &quot;Maven. [test].executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;solution/sweta-kumari&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.projectsettings.compiler.javacompiler&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/submission/java-candidate/src/test/java/com/wallet/tests/api" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
         <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.32098.37" />
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-IU-253.32098.37" />
       </set>
     </attachedChunks>
   </component>
@@ -104,7 +170,8 @@
       <workItem from="1777282645670" duration="6094000" />
       <workItem from="1777290877124" duration="3887000" />
       <workItem from="1777300787309" duration="13543000" />
-      <workItem from="1777345390277" duration="3316000" />
+      <workItem from="1777345390277" duration="4520000" />
+      <workItem from="1777544371974" duration="1000" />
     </task>
     <task id="LOCAL-00001" summary="added">
       <option name="closed" value="true" />
@@ -138,7 +205,31 @@
       <option name="project" value="LOCAL" />
       <updated>1777349076793</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="removed idea default files">
+      <option name="closed" value="true" />
+      <created>1777350155595</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1777350155595</updated>
+    </task>
+    <task id="LOCAL-00006" summary="removed idea default files">
+      <option name="closed" value="true" />
+      <created>1777350167060</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1777350167060</updated>
+    </task>
+    <task id="LOCAL-00007" summary="removed idea default files">
+      <option name="closed" value="true" />
+      <created>1777350203017</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1777350203017</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

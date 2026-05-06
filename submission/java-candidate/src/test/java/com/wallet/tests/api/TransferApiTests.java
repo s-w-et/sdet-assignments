@@ -1,11 +1,9 @@
 package com.wallet.tests.api;
 
-import com.wallet.builders.TransferRequestBuilder;
+import com.wallet.builders.WalletBuilder;
 import com.wallet.model.TransferRequest;
 import com.wallet.tests.BaseIntegrationTest;
 import org.junit.jupiter.api.*;
-
-import java.math.BigDecimal;
 
 import static com.wallet.assertions.ApiAssertions.assertThatResponse;
 import static com.wallet.builders.TransferRequestBuilder.aTransfer;
@@ -42,7 +40,6 @@ class TransferApiTests extends BaseIntegrationTest {
                 .hasBodyField("destinationWalletId", BOB)
                 .hasBodyField("currency",            "AED");
 
-        // track so cleanup can remove it after the test
         cleanup.trackIdempotencyKey(key);
     }
 
@@ -197,6 +194,55 @@ class TransferApiTests extends BaseIntegrationTest {
 
         assertThatResponse(transferClient.createTransfer(req, newIdempotencyKey()))
                 .isUnprocessableEntity();
+    }
+
+    // -------------------------------------------------------------------------
+    //  Currency mismatch — wallets in different currencies
+    // -------------------------------------------------------------------------
+
+    @Test
+    @DisplayName("[API-15] POST /transfers — 400 when source wallet currency differs from request currency")
+    void createTransfer_sourceCurrencyMismatch_returns400() {
+        // create a USD wallet — Alice's wallet is AED
+        // requesting a transfer in USD from an AED wallet should be rejected
+        String usdWallet = WalletBuilder.aWallet(walletRepo)
+                .withBalance(5000)
+                .withCurrency("USD")
+                .create();
+        cleanup.trackWallet(usdWallet);
+
+        // request currency is AED but source wallet is USD — mismatch
+        TransferRequest req = aTransfer()
+                .from(usdWallet).to(BOB).amount(100).currency("AED").build();
+
+        assertThatResponse(transferClient.createTransfer(req, newIdempotencyKey()))
+                .isBadRequest()
+                .hasErrorMessageContaining("currency");
+    }
+
+    @Test
+    @DisplayName("[API-16] POST /transfers — 400 when source and destination wallets have different currencies")
+    void createTransfer_walletCurrencyMismatch_returns400() {
+        // source is USD, dest is AED — cross-currency transfer should be rejected
+        String usdSource = WalletBuilder.aWallet(walletRepo)
+                .withBalance(5000)
+                .withCurrency("USD")
+                .create();
+        String aedDest = WalletBuilder.aWallet(walletRepo)
+                .withBalance(0)
+                .withCurrency("AED")
+                .create();
+
+        cleanup.trackWallet(usdSource);
+        cleanup.trackWallet(aedDest);
+
+        // both wallets exist but currencies don't match — service should reject
+        TransferRequest req = aTransfer()
+                .from(usdSource).to(aedDest).amount(100).currency("USD").build();
+
+        assertThatResponse(transferClient.createTransfer(req, newIdempotencyKey()))
+                .isBadRequest()
+                .hasErrorMessageContaining("currency");
     }
 }
 

@@ -1,0 +1,21 @@
+{
+  "id": "f006fe75-0a0c-4410-89c6-35155f952cd0",
+  "name": "POST /transfers → slow response for timeout/retry tests",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "url": "/transfers",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(@.source_wallet_id == 'slow-wallet')]" }
+    ]
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "fixedDelayMilliseconds": 5000,
+    "bodyFileName": "responses/transfer-completed.json"
+  }
+}
+

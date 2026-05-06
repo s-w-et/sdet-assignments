@@ -1,0 +1,17 @@
+{
+  "id": "06cd475d-0209-4751-bdf7-c92bfe703cb4",
+  "name": "GET /transfers/failed-transfer → 200 with FAILED status",
+  "priority": 2,
+  "request": {
+    "method": "GET",
+    "url": "/transfers/failed-transfer"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "responses/transfer-failed.json"
+  }
+}
+

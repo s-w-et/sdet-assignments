@@ -1,8 +1,8 @@
 package com.wallet.tests.e2e;
 
-import com.wallet.builders.WalletBuilder;
 import com.wallet.model.TransferRequest;
 import com.wallet.tests.BaseIntegrationTest;
+import com.wallet.utils.ReconciliationUtils;
 import org.junit.jupiter.api.*;
 
 import java.math.BigDecimal;
@@ -57,7 +57,8 @@ class TransferE2ETests extends BaseIntegrationTest {
         dbAssert.transferExistsWithStatus(transferId, "COMPLETED");
 
         // check that money moved correctly between wallets
-        // Balance invariants
+        dbAssert.walletBalanceDecreasedBy(ALICE, aliceBefore, amount);
+        dbAssert.walletBalanceIncreasedBy(BOB, bobBefore, amount);
 
         // audit trail — both events should exist
         dbAssert.transferHasEvent(transferId, "TRANSFER_INITIATED");
@@ -103,10 +104,16 @@ class TransferE2ETests extends BaseIntegrationTest {
         BigDecimal total = BigDecimal.ZERO;
 
         // run them one by one and accumulate the total sent
+        List<BigDecimal> amounts = List.of(
+                BigDecimal.valueOf(100),
+                BigDecimal.valueOf(200),
+                BigDecimal.valueOf(300));
+
         for (BigDecimal amt : amounts) {
             String key = newIdempotencyKey();
             TransferRequest req = aTransfer().from(ALICE).to(BOB).amount(amt).build();
             assertThatResponse(transferClient.createTransfer(req, key)).isCreated();
+            total = total.add(amt);
             cleanup.trackIdempotencyKey(key);
         }
 
@@ -134,6 +141,7 @@ class TransferE2ETests extends BaseIntegrationTest {
                 .from(EMPTY).to(BOB).amount(1).currency("AED").build();
 
         assertThatResponse(transferClient.createTransfer(req, newIdempotencyKey()))
+                .isUnprocessableEntity();
 
         // both wallets should be completely untouched
         businessAssert.verifyNoBalanceMutation(EMPTY, BOB, emptyBefore, bobBefore);
@@ -147,6 +155,7 @@ class TransferE2ETests extends BaseIntegrationTest {
                 .from(CHARLIE).to(BOB).amount(99_999).currency("AED").build();
 
         // Balances must be unchanged
+        assertThatResponse(transferClient.createTransfer(req, key))
                 .isUnprocessableEntity();
 
         // either no row at all, or a REJECTED one — never COMPLETED
@@ -172,6 +181,7 @@ class TransferE2ETests extends BaseIntegrationTest {
         cleanup.trackWallet(destId);
 
         TransferRequest req = aTransfer()
+                .from(sourceId).to(destId).amount(amount).currency("AED").build();
 
         String transferId = assertThatResponse(transferClient.createTransfer(req, key))
                 .isCreated().hasStatus("COMPLETED").extractTransferId();
@@ -203,6 +213,132 @@ class TransferE2ETests extends BaseIntegrationTest {
         // Charlie should now be at exactly zero — not one penny more or less
         dbAssert.walletBalanceEquals(CHARLIE, BigDecimal.ZERO);
         cleanup.trackIdempotencyKey(key);
+    }
+
+    // -------------------------------------------------------------------------
+    //  State Machine Transition Tests
+    // -------------------------------------------------------------------------
+
+    @Test
+    @DisplayName("[E2E-08] Successful transfer — state machine follows INITIATED → COMPLETED order")
+    void successfulTransfer_stateMachineFollowsCorrectOrder() {
+        String key = newIdempotencyKey();
+        TransferRequest req = aTransfer()
+                .from(ALICE).to(BOB).amount(100).currency("AED").build();
+
+        String transferId = assertThatResponse(transferClient.createTransfer(req, key))
+                .isCreated()
+                .extractTransferId();
+
+        // verify the state machine recorded events in the right order
+        dbAssert.transferFollowsSuccessStateMachine(transferId);
+        // and the final status is COMPLETED
+        dbAssert.transferFinalStateIs(transferId, "COMPLETED");
+
+        cleanup.trackIdempotencyKey(key);
+    }
+
+    @Test
+    @DisplayName("[E2E-09] Failed transfer — state machine follows INITIATED → FAILED order")
+    void failedTransfer_stateMachineFollowsFailurePath() {
+        String key = newIdempotencyKey();
+        // EMPTY wallet has no balance — this will be rejected
+        TransferRequest req = aTransfer()
+                .from(EMPTY).to(BOB).amount(1).currency("AED").build();
+
+        assertThatResponse(transferClient.createTransfer(req, key))
+                .isUnprocessableEntity();
+
+        // if the service writes a FAILED row, verify the state machine path
+        List<Map<String, Object>> rows = transferRepo.findByIdempotencyKey(key);
+        if (!rows.isEmpty()) {
+            String transferId = (String) rows.get(0).get("id");
+            // state must have gone through INITIATED before FAILED — never skip steps
+            dbAssert.transferFollowsFailureStateMachine(transferId);
+            dbAssert.transferFinalStateIs(transferId, "FAILED");
+        }
+        // if no row was written at all, that's also acceptable — nothing to verify
+    }
+
+    @Test
+    @DisplayName("[E2E-10] Successful transfer — events contain TRANSFER_INITIATED and TRANSFER_COMPLETED")
+    void successfulTransfer_allStateMachineEventsPresent() {
+        String key = newIdempotencyKey();
+        TransferRequest req = aTransfer()
+                .from(ALICE).to(BOB).amount(500).currency("AED").build();
+
+        String transferId = assertThatResponse(transferClient.createTransfer(req, key))
+                .isCreated().extractTransferId();
+
+        // both required events must be present
+        dbAssert.transferHasEvent(transferId, "TRANSFER_INITIATED");
+        dbAssert.transferHasEvent(transferId, "TRANSFER_COMPLETED");
+        // and they must be in the right order
+        dbAssert.transferEventsInOrder(transferId, "TRANSFER_INITIATED", "TRANSFER_COMPLETED");
+
+        cleanup.trackIdempotencyKey(key);
+    }
+
+    // -------------------------------------------------------------------------
+    //  Reconciliation — wired to real DB data
+    // -------------------------------------------------------------------------
+
+    @Test
+    @DisplayName("[E2E-11] Reconciliation — DB balance, transfer row and outbox are all consistent")
+    void successfulTransfer_fullReconciliationPasses() {
+        BigDecimal amount      = BigDecimal.valueOf(1_000);
+        BigDecimal aliceBefore = walletRepo.getBalance(ALICE);
+        BigDecimal bobBefore   = walletRepo.getBalance(BOB);
+        String key = newIdempotencyKey();
+
+        TransferRequest req = aTransfer()
+                .from(ALICE).to(BOB).amount(amount).currency("AED").build();
+
+        String transferId = assertThatResponse(transferClient.createTransfer(req, key))
+                .isCreated().extractTransferId();
+
+        // reconcile: transfer row + wallet balances + outbox must all agree
+        ReconciliationUtils.assertTransferReconciled(
+                transferId,
+                transferRepo,
+                walletRepo,
+                ALICE,
+                BOB,
+                aliceBefore.subtract(amount),  // expected Alice balance
+                bobBefore.add(amount)           // expected Bob balance
+        );
+
+        cleanup.trackIdempotencyKey(key);
+    }
+
+    @Test
+    @DisplayName("[E2E-12] Reconciliation — wallet balances consistent after sequential transfers")
+    void sequentialTransfers_walletBalancesAlwaysReconcile() {
+        BigDecimal aliceStart = walletRepo.getBalance(ALICE);
+        BigDecimal bobStart   = walletRepo.getBalance(BOB);
+        BigDecimal totalMoved = BigDecimal.ZERO;
+
+        // run 3 transfers and reconcile balances after each one
+        for (BigDecimal amt : List.of(
+                BigDecimal.valueOf(100),
+                BigDecimal.valueOf(200),
+                BigDecimal.valueOf(300))) {
+            String key = newIdempotencyKey();
+            assertThatResponse(transferClient.createTransfer(
+                    aTransfer().from(ALICE).to(BOB).amount(amt).currency("AED").build(), key))
+                    .isCreated();
+            totalMoved = totalMoved.add(amt);
+            cleanup.trackIdempotencyKey(key);
+
+            // after each transfer, verify wallets are still reconciled
+            ReconciliationUtils.assertWalletBalancesReconciled(
+                    walletRepo,
+                    ALICE,
+                    BOB,
+                    aliceStart.subtract(totalMoved),
+                    bobStart.add(totalMoved)
+            );
+        }
     }
 }
 

@@ -1,0 +1,18 @@
+{
+  "id": "7f03e61b-c13f-4790-903c-0af6d3ef2d9a",
+  "name": "POST /transfers → 400 when source_wallet_id is null",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "url": "/transfers",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(@.source_wallet_id == null)]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": { "Content-Type": "application/json" },
+    "body": "{\"error\": \"BAD_REQUEST\", \"message\": \"source_wallet_id is required and must not be null.\"}"
+  }
+}
+

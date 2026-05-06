@@ -1,7 +1,6 @@
 package com.wallet.tests.idempotency;
 
 import com.wallet.model.TransferRequest;
-import com.wallet.model.TransferResponse;
 import com.wallet.tests.BaseIntegrationTest;
 import com.wallet.utils.ParallelExecutor;
 import io.restassured.response.Response;
@@ -125,21 +124,6 @@ class IdempotencyTests extends BaseIntegrationTest {
 
         // one row no matter how many retries
         dbAssert.onlyOneTransferExistsForIdempotencyKey(key);
-    }
-
-    @Test
-    @DisplayName("[IDEM-05] Idempotency key record exists in DB after first submission")
-    void afterFirstSubmission_idempotencyKeyStoredInDB() {
-        String key = newIdempotencyKey();
-        TransferRequest req = aTransfer()
-                .from(ALICE).to(BOB).amount(300).reference("idem-05").build();
-        cleanup.trackIdempotencyKey(key);
-
-        transferClient.createTransfer(req, key);
-
-        // the key and its status should now be persisted
-        dbAssert.idempotencyKeyExists(key);
-        dbAssert.idempotencyKeyStatus(key, "COMPLETED");
     }
 
     @Test

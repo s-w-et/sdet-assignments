@@ -23,13 +23,7 @@ public class TransferClient {
         this.baseUrl = baseUrl;
     }
 
-    /**
-     * POST /transfers — create a new transfer.
-     *
-     * @param request        the transfer payload
-     * @param idempotencyKey optional Idempotency-Key header value; null to omit
-     * @return the raw RestAssured {@link Response} — callers assert on it
-     */
+
     public Response createTransfer(TransferRequest request, String idempotencyKey) {
         RequestSpecification spec = baseSpec().body(request);
         if (idempotencyKey != null) {
@@ -45,9 +39,6 @@ public class TransferClient {
         return baseSpec().get(baseUrl + "/transfers/" + transferId);
     }
 
-    // -----------------------------------------
-    //  Private
-    // -----------------------------------------
 
     private RequestSpecification baseSpec() {
         return given()

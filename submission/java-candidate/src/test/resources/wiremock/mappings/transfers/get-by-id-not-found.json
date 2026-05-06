@@ -1,0 +1,17 @@
+{
+  "id": "7031bb4c-77bd-4679-8124-a2cfd2bbd99c",
+  "name": "GET /transfers/not-found-transfer → 404",
+  "priority": 1,
+  "request": {
+    "method": "GET",
+    "url": "/transfers/not-found-transfer"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "responses/error-not-found-transfer.json"
+  }
+}
+

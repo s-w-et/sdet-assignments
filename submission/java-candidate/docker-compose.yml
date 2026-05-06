@@ -1,0 +1,57 @@
+version: "3.9"
+
+services:
+
+  db:
+    image: postgres:16-alpine          # lightweight, same major version as prod
+    container_name: wallet_db
+    restart: unless-stopped
+    ports:
+      - "5432:5432"                    # maps to jdbc:postgresql://localhost:5432/wallet_test
+    environment:
+      POSTGRES_DB:       wallet_test   # matches DB_URL default in application.yml
+      POSTGRES_USER:     postgres      # matches DB_USER default
+      POSTGRES_PASSWORD: postgres      # matches DB_PASSWORD default
+    volumes:
+      # auto-runs schema.sql when the container is created for the first time
+      - ./src/test/resources/db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      # named volume keeps data between restarts; remove it with `docker compose down -v`
+      - wallet_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d wallet_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    container_name: wallet_kafka
+    restart: unless-stopped
+    ports:
+      - "9092:9092"                    # matches KAFKA_BOOTSTRAP_SERVERS default
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      CLUSTER_ID: "wallet-local-cluster-01"   # must be a unique base64 string
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:9092"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+
+volumes:
+  wallet_db_data:
+    driver: local
+

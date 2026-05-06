@@ -1,0 +1,12 @@
+{
+  "transferId":          "{{randomValue type='UUID'}}",
+  "sourceWalletId":      "{{jsonPath request.body '$.source_wallet_id'}}",
+  "destinationWalletId": "{{jsonPath request.body '$.destination_wallet_id'}}",
+  "amount":              {{jsonPath request.body '$.amount'}},
+  "currency":            "{{jsonPath request.body '$.currency'}}",
+  "reference":           "{{jsonPath request.body '$.reference'}}",
+  "status":              "COMPLETED",
+  "failureReason":       null,
+  "createdAt":           "{{now format='yyyy-MM-dd\'T\'HH:mm:ss\'Z\''}}"
+}
+

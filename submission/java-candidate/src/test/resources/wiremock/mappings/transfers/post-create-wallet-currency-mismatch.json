@@ -1,0 +1,18 @@
+{
+  "id": "ecc5f95a-eb82-4150-8392-e7aec7bfad21",
+  "name": "POST /transfers → 400 when source and destination wallets have different currencies",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "url": "/transfers",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(@.source_wallet_id == 'cross-currency-source')]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": { "Content-Type": "application/json" },
+    "body": "{\"error\": \"BAD_REQUEST\", \"message\": \"source and destination wallet currency must match.\"}"
+  }
+}
+

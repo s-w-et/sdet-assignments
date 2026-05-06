@@ -1,41 +1,62 @@
 package com.wallet.config;
 
-/**
- * All the config the test suite needs in one place.
- * Each value checks a system property first, then an env var, then falls back to a default.
- * This way the same tests work locally and in CI without changing any code.
+
+/*
+ * @see ConfigLoader
  */
 public final class TestConfig {
 
-    // not meant to be instantiated
-    private TestConfig() {}
+    private TestConfig() {
+    }
 
-    /** Base URL of the Wallet Transfer Service under test. */
+    /**
+     * Base URL of the Wallet Transfer Service under test.
+     */
     public static final String SERVICE_BASE_URL =
-            System.getProperty("service.base.url",
-                    System.getenv().getOrDefault("SERVICE_BASE_URL", "http://localhost:8080"));
+            ConfigLoader.get("service.base-url", "http://localhost:8080");
 
-    /** JDBC URL for the database that backs the service (used for DB assertions). */
+    /**
+     * JDBC URL for the database used for DB-level assertions.
+     */
     public static final String DB_URL =
-            System.getProperty("db.url",
-                    System.getenv().getOrDefault("DB_URL", ""));
+            ConfigLoader.get("db.url", "jdbc:postgresql://localhost:5432/wallet_test");
 
-    // blank DB_URL = use Testcontainers; set it to point at a real DB in CI
     public static final String DB_USER =
-            System.getProperty("db.user",
-                    System.getenv().getOrDefault("DB_USER", "postgres"));
+            ConfigLoader.get("db.username", "postgres");
 
     public static final String DB_PASSWORD =
-            System.getProperty("db.password",
-                    System.getenv().getOrDefault("DB_PASSWORD", "postgres"));
+            ConfigLoader.get("db.password", "postgres");
 
-    /** Default currency used in test data. */
-    public static final String DEFAULT_CURRENCY = "AED";
+    /**
+     * Kafka bootstrap servers (host:port) used by Kafka utility tests.
+     */
+    public static final String KAFKA_BOOTSTRAP_SERVERS =
+            ConfigLoader.get("kafka.bootstrap-servers", "localhost:9092");
 
-    /** Timeout (ms) used in retry/polling helpers. */
-    public static final long RETRY_TIMEOUT_MS   = 5_000;
-    public static final long RETRY_INTERVAL_MS  = 200;
+    /**
+     * Kafka topic used in Kafka utility tests.
+     */
+    public static final String KAFKA_TOPIC =
+            ConfigLoader.get("kafka.topic", "wallet-events");
 
-    /** Thread count for concurrency tests. */
-    public static final int CONCURRENCY_THREADS = 10;
+    /**
+     * Default currency used in test data.
+     */
+    public static final String DEFAULT_CURRENCY =
+            ConfigLoader.get("test.currency", "AED");
+
+    /**
+     * Timeout (ms) used in retry/polling helpers.
+     */
+    public static final long RETRY_TIMEOUT_MS =
+            Long.parseLong(ConfigLoader.get("test.retry.timeout-ms", "5000"));
+
+    public static final long RETRY_INTERVAL_MS =
+            Long.parseLong(ConfigLoader.get("test.retry.interval-ms", "200"));
+
+    /**
+     * Thread count for concurrency tests.
+     */
+    public static final int CONCURRENCY_THREADS =
+            Integer.parseInt(ConfigLoader.get("test.concurrency.threads", "10"));
 }

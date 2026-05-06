@@ -84,6 +84,14 @@ running service on `localhost:8080`.
 
 # Run all tests
 cd submission/java-candidate
+# env var  (CI/CD pipelines)
+SPRING_PROFILES_ACTIVE=qa mvn test
+
+# JVM flag (IDE run config or command line)
+mvn test -Dspring.profiles.active=qa
+
+# no flag → base application.yml only (default)
+mvn test
 mvn test
 ```
 
@@ -212,3 +220,4 @@ mvn test -Dtest=TransferE2ETests
 
 6. **Concurrency test flakiness** — `CONC-04` uses random index selection which can occasionally hit the same wallet twice. For strict isolation we can replace with indexed thread allocation. Documented as a known tradeoff.
 
+In a distributed payments system, network retries are routine. The most catastrophic bug is charging a customer twice. `IdempotencyTests` and the concurrent idempotency test `CONC-06` together prove the service cannot double-charge — not under normal retry conditions, not under concurrent retry conditions, not even when 10 threads submit the same request simultaneously.

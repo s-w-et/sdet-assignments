@@ -1,0 +1,18 @@
+{
+  "id": "1907eb0d-12b7-4904-a07e-be2dfc4948ae",
+  "name": "POST /transfers → 400 when amount is negative",
+  "priority": 2,
+  "request": {
+    "method": "POST",
+    "url": "/transfers",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(@.amount < 0)]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": { "Content-Type": "application/json" },
+    "body": "{\"error\": \"BAD_REQUEST\", \"message\": \"amount must be greater than zero. Negative amounts are not allowed.\"}"
+  }
+}
+

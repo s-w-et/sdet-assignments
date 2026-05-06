@@ -1,0 +1,21 @@
+
+service:
+  base-url: ${SERVICE_BASE_URL:http://wallet-service.qa.internal:8080}
+
+db:
+  url:      ${DB_URL:jdbc:postgresql://db.qa.internal:5432/wallet_qa}
+  username: ${DB_USER:qa_user}
+  password: ${DB_PASSWORD:qa_password}
+
+kafka:
+  bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:kafka.qa.internal:9092}
+  topic:             ${KAFKA_TOPIC:wallet-events-qa}
+
+test:
+  currency: ${DEFAULT_CURRENCY:AED}
+  retry:
+    timeout-ms:  ${RETRY_TIMEOUT_MS:15000}
+    interval-ms: ${RETRY_INTERVAL_MS:500}
+  concurrency:
+    threads: ${CONCURRENCY_THREADS:10}
+
